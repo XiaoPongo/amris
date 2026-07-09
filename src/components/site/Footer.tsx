@@ -14,7 +14,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-32 silk-texture-soft border-t border-[rgba(212,175,55,0.18)]">
+    <footer className="relative mt-16 sm:mt-24 lg:mt-32 silk-texture-soft border-t border-[rgba(212,175,55,0.18)]">
       {/* Woven saree border strip — heritage textile detail */}
       <div className="text-[#d4af37] overflow-hidden">
         <WovenBorderStrip className="w-full h-[22px] block" />

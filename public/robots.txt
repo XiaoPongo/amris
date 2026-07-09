@@ -1,14 +1,9 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Amri's — robots.txt
 User-agent: *
 Allow: /
+
+# Sitemap
+Sitemap: https://amris.in/sitemap.xml
+
+# Block API / internal routes (none currently, but reserved)
+Disallow: /api/

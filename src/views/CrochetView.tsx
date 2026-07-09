@@ -31,7 +31,7 @@ export default function CrochetView() {
 
       <section
         ref={heroRef}
-        className="relative flex-1 flex items-center justify-center overflow-hidden py-24 lg:py-32"
+        className="relative flex-1 flex items-center justify-center overflow-hidden py-16 sm:py-24 lg:py-32"
       >
         {/* Decorative paisleys floating */}
         <motion.div

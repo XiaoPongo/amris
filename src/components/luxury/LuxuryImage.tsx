@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 interface LuxuryImageProps {
   src?: string;
@@ -13,6 +13,8 @@ interface LuxuryImageProps {
   pattern?: "paisley" | "weave" | "dots" | "floral" | "none";
   ratio?: "square" | "portrait" | "landscape" | "wide";
   parallax?: boolean;
+  /** When true, loads eagerly (use for hero / above-the-fold images) */
+  priority?: boolean;
 }
 
 const PALETTES: Record<string, string> = {
@@ -134,9 +136,11 @@ export default function LuxuryImage({
   pattern = "weave",
   ratio = "landscape",
   parallax = false,
+  priority = false,
 }: LuxuryImageProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-50px" });
+  const reduce = useReducedMotion();
   const [imgOk, setImgOk] = React.useState(false);
   const [imgError, setImgError] = React.useState(false);
 
@@ -148,6 +152,9 @@ export default function LuxuryImage({
     img.onload = () => setImgOk(true);
     img.onerror = () => setImgError(true);
   }, [src]);
+
+  // On reduced motion or touch devices, disable the parallax scale-up
+  const useParallax = parallax && !reduce;
 
   return (
     <div
@@ -164,9 +171,16 @@ export default function LuxuryImage({
         <motion.img
           src={src}
           alt={alt}
-          loading="lazy"
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={inView ? { opacity: 1, scale: parallax ? 1.12 : 1 } : { opacity: 0, scale: 1.08 }}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          initial={reduce ? false : { opacity: 0, scale: 1.08 }}
+          animate={
+            reduce
+              ? { opacity: 1, scale: 1 }
+              : inView
+              ? { opacity: 1, scale: useParallax ? 1.12 : 1 }
+              : { opacity: 0, scale: 1.08 }
+          }
           transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 w-full h-full object-cover"
           style={{

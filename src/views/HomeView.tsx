@@ -47,6 +47,7 @@ export default function HomeView() {
             pattern="weave"
             ratio="wide"
             parallax
+            priority
             className="absolute inset-0 w-full h-full !aspect-auto"
           />
         </motion.div>
@@ -77,23 +78,23 @@ export default function HomeView() {
 
         <motion.div
           style={{ y: heroTextY, opacity: heroOpacity }}
-          className="relative z-10 max-w-[1100px] mx-auto px-6 sm:px-10 lg:px-16 text-center pt-20"
+          className="relative z-10 max-w-[1100px] mx-auto px-5 sm:px-10 lg:px-16 text-center pt-20"
         >
           {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.4, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center justify-center gap-4 mb-8"
+            className="flex items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8"
           >
-            <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#d4af37]" />
+            <span className="h-px w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#d4af37]" />
             <span
-              className="text-[#d4af37] tracking-luxe uppercase text-[0.62rem]"
+              className="text-[#d4af37] tracking-luxe uppercase text-[0.55rem] sm:text-[0.62rem]"
               style={{ fontFamily: "var(--font-inter)" }}
             >
               The House of {BRAND.founderName}
             </span>
-            <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d4af37]" />
+            <span className="h-px w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#d4af37]" />
           </motion.div>
 
           {/* Headline */}
@@ -187,7 +188,7 @@ export default function HomeView() {
       </div>
 
       {/* ===================== WHO IS AMRI'S ===================== */}
-      <section id="philosophy" className="relative py-32 lg:py-48 overflow-hidden">
+      <section id="philosophy" className="relative py-20 sm:py-32 lg:py-48 overflow-hidden">
         {/* Faint paisley decoration */}
         <div className="absolute left-[-40px] top-1/3 text-[#d4af37] opacity-[0.08] pointer-events-none">
           <PaisleyMotif className="w-32 h-48" />
@@ -330,7 +331,7 @@ export default function HomeView() {
       </section>
 
       {/* ===================== WHAT WE BELIEVE ===================== */}
-      <section className="relative py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
+      <section className="relative py-20 sm:py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-20">
             <Reveal>
@@ -404,7 +405,7 @@ export default function HomeView() {
       </section>
 
       {/* ===================== THE HOUSES OF AMRI'S ===================== */}
-      <section className="relative py-32 lg:py-48">
+      <section className="relative py-20 sm:py-32 lg:py-48">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-20">
             <Reveal>

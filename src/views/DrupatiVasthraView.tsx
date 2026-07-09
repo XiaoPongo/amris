@@ -173,6 +173,7 @@ export default function DrupatiVasthraView() {
             pattern="floral"
             ratio="wide"
             parallax
+            priority
             className="absolute inset-0 w-full h-full !aspect-auto"
           />
         </motion.div>
@@ -309,7 +310,7 @@ export default function DrupatiVasthraView() {
       </div>
 
       {/* ===================== THE JOURNEY (TIMELINE) ===================== */}
-      <section id="journey" className="relative py-32 lg:py-48 overflow-hidden">
+      <section id="journey" className="relative py-20 sm:py-32 lg:py-48 overflow-hidden">
         {/* Decorative paisleys */}
         <div className="absolute right-[-30px] top-[15%] text-[#d4af37] opacity-[0.08] pointer-events-none">
           <PaisleyMotif className="w-40 h-56 rotate-12" />
@@ -357,7 +358,7 @@ export default function DrupatiVasthraView() {
               {TIMELINE.map((item, i) => (
                 <StaggerItem key={item.step}>
                   <div
-                    className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-20 last:mb-0 ${
+                    className={`relative grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-16 items-center mb-14 sm:mb-20 last:mb-0 ${
                       i % 2 === 1 ? "md:[direction:rtl]" : ""
                     }`}
                   >
@@ -374,6 +375,25 @@ export default function DrupatiVasthraView() {
                       </motion.div>
                     </div>
 
+                    {/* Mobile vertical thread node */}
+                    <div className="md:hidden flex items-center gap-4 mb-4">
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-[#0f2e22] border-2 border-[#d4af37] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#f0e68c]" />
+                      </div>
+                      <span
+                        className="text-gold-gradient"
+                        style={{
+                          fontFamily: "var(--font-cormorant)",
+                          fontSize: "clamp(2rem, 8vw, 3.2rem)",
+                          fontWeight: 400,
+                          lineHeight: 1,
+                        }}
+                      >
+                        {item.step}
+                      </span>
+                      <span className="flex-1 h-px bg-gradient-to-r from-[#d4af37] to-transparent" />
+                    </div>
+
                     {/* Text side */}
                     <div
                       className={`md:[direction:ltr] ${
@@ -381,7 +401,7 @@ export default function DrupatiVasthraView() {
                       }`}
                     >
                       <div
-                        className={`flex items-center gap-4 mb-5 ${
+                        className={`hidden md:flex items-center gap-4 mb-5 ${
                           i % 2 === 0 ? "md:justify-end" : ""
                         }`}
                       >
@@ -399,14 +419,14 @@ export default function DrupatiVasthraView() {
                         <span className="h-px w-12 bg-[#d4af37]" />
                       </div>
                       <h3
-                        className="text-[#f5f0e6] text-[2rem] leading-[1.1] mb-5"
+                        className="text-[#f5f0e6] text-[clamp(1.6rem,5vw,2rem)] leading-[1.1] mb-4 sm:mb-5"
                         style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
                       >
                         {item.title}
                       </h3>
                       <p
-                        className="text-[#c9bfa8] leading-[1.85]"
-                        style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "0.95rem" }}
+                        className="text-[#c9bfa8] leading-[1.7] sm:leading-[1.85] text-[0.9rem] sm:text-[0.95rem]"
+                        style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
                       >
                         {item.body}
                       </p>
@@ -490,7 +510,7 @@ export default function DrupatiVasthraView() {
       </section>
 
       {/* ===================== TYPES OF SAREES ===================== */}
-      <section className="relative py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
+      <section className="relative py-20 sm:py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-20">
             <Reveal>
@@ -575,7 +595,7 @@ export default function DrupatiVasthraView() {
       </section>
 
       {/* ===================== CUSTOMIZATION GRID ===================== */}
-      <section className="relative py-32 lg:py-48">
+      <section className="relative py-20 sm:py-32 lg:py-48">
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
           <div className="text-center mb-20">
             <Reveal>
@@ -637,7 +657,7 @@ export default function DrupatiVasthraView() {
       </section>
 
       {/* ===================== WHY CHOOSE US ===================== */}
-      <section className="relative py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
+      <section className="relative py-20 sm:py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
         {/* Decorative monogram */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#d4af37] opacity-[0.04] pointer-events-none">
           <DrupatiMonogram className="w-[640px] h-[640px]" />
@@ -659,10 +679,10 @@ export default function DrupatiVasthraView() {
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 sm:gap-y-6">
             {WHY_CHOOSE.map((promise, i) => (
               <Reveal key={promise} delay={i * 0.08}>
-                <div className="flex items-center gap-5 py-4 border-b border-[rgba(212,175,55,0.15)]">
+                <div className="flex items-center gap-4 sm:gap-5 py-4 min-h-[56px] border-b border-[rgba(212,175,55,0.15)]">
                   <div className="flex-shrink-0 w-9 h-9 rounded-full border border-[#d4af37] flex items-center justify-center bg-[rgba(212,175,55,0.08)]">
                     <svg
                       viewBox="0 0 16 16"
@@ -675,7 +695,7 @@ export default function DrupatiVasthraView() {
                     </svg>
                   </div>
                   <span
-                    className="text-[#f5f0e6] text-[1.5rem] leading-tight"
+                    className="text-[#f5f0e6] text-[clamp(1.2rem,3.5vw,1.5rem)] leading-tight"
                     style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
                   >
                     {promise}
@@ -688,7 +708,7 @@ export default function DrupatiVasthraView() {
       </section>
 
       {/* ===================== FINAL CTA ===================== */}
-      <section className="relative py-32 lg:py-48 overflow-hidden">
+      <section className="relative py-20 sm:py-32 lg:py-48 overflow-hidden">
         {/* Decorative paisleys */}
         <div className="absolute left-[-30px] bottom-[10%] text-[#d4af37] opacity-[0.1] pointer-events-none">
           <PaisleyMotif className="w-40 h-56 -rotate-12" />

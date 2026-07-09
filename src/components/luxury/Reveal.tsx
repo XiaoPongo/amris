@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -13,7 +13,8 @@ interface RevealProps {
 
 /**
  * Slow, silk-like fade + rise reveal.
- * Used for section headings, paragraphs, cards.
+ * Honors prefers-reduced-motion: on devices that request reduced motion,
+ * content appears instantly without transform.
  */
 export function Reveal({
   children,
@@ -24,6 +25,15 @@ export function Reveal({
 }: RevealProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once, margin: "-80px 0px -80px 0px" });
+  const reduce = useReducedMotion();
+
+  if (reduce) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <motion.div
@@ -60,6 +70,16 @@ export function StaggerGroup({
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once, margin: "-60px 0px -60px 0px" });
+  const reduce = useReducedMotion();
+
+  // On reduced motion: render instantly without stagger
+  if (reduce) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
+  }
 
   const variants: Variants = {
     hidden: { opacity: 0 },
@@ -91,6 +111,12 @@ export function StaggerItem({
   className?: string;
   y?: number;
 }) {
+  const reduce = useReducedMotion();
+
+  if (reduce) {
+    return <div className={className}>{children}</div>;
+  }
+
   const variants: Variants = {
     hidden: { opacity: 0, y },
     visible: {
@@ -107,7 +133,8 @@ export function StaggerItem({
 }
 
 /**
- * Letter-by-letter / word-by-word headline reveal.
+ * Word-by-word headline reveal.
+ * On reduced motion, renders as plain text.
  */
 export function HeadlineReveal({
   text,
@@ -124,8 +151,17 @@ export function HeadlineReveal({
 }) {
   const ref = React.useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px 0px -80px 0px" });
+  const reduce = useReducedMotion();
 
   const words = text.split(" ");
+
+  if (reduce) {
+    return (
+      <As ref={ref} className={className}>
+        {text}
+      </As>
+    );
+  }
 
   return (
     <As

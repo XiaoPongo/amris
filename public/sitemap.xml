@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://amris.in/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://amris.in/images/hero-silk.jpg</image:loc>
+      <image:title>Amri's — Every Thread Has A Story</image:title>
+      <image:caption>Draped emerald silk with antique gold zari embroidery</image:caption>
+    </image:image>
+  </url>
+</urlset>

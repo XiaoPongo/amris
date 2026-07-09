@@ -414,3 +414,106 @@
 .image-glow:hover {
   filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.35));
 }
+
+/* ============ RESPONSIVE: Touch target minimum ============ */
+/* Ensure every interactive element has at least 44px height for touch */
+@media (pointer: coarse) {
+  button,
+  a.btn-gold,
+  a.btn-outline-gold,
+  .link-luxe {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ============ RESPONSIVE: Reduce padding on small screens ============ */
+@media (max-width: 640px) {
+  .btn-gold,
+  .btn-outline-gold {
+    padding: 0.95rem 1.8rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    width: 100%;
+    justify-content: center;
+  }
+  /* Tighter tracking on very small screens */
+  .tracking-luxe {
+    letter-spacing: 0.24em;
+  }
+  .tracking-luxe-sm {
+    letter-spacing: 0.18em;
+  }
+}
+
+/* ============ ACCESSIBILITY: Respect prefers-reduced-motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Disable the shimmer + float animations */
+  .text-gold-shimmer {
+    animation: none !important;
+  }
+  .animate-float-silk,
+  .animate-pulse-gold {
+    animation: none !important;
+  }
+}
+
+/* ============ MOBILE: Disable heavy cursor / parallax on touch ============ */
+@media (hover: none), (pointer: coarse) {
+  /* Cursor: restore default on touch devices */
+  body {
+    cursor: auto !important;
+  }
+  a,
+  button,
+  [data-cursor] {
+    cursor: auto !important;
+  }
+  /* Reduce parallax translate amounts (smaller transforms = better perf) */
+  .luxe-card:hover {
+    transform: none;
+  }
+}
+
+/* ============ FOCUS VISIBLE — for keyboard accessibility ============ */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid #f0e68c;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ============ IMAGE LOADING: prevent layout shift ============ */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============ PRINT: hide decorative elements ============ */
+@media print {
+  .film-grain::after,
+  [data-cursor],
+  .animate-float-silk {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* ============ SELECTION: ensure contrast on dark ============ */
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #f5f0e6;
+}

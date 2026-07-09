@@ -15,9 +15,25 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     if (hasLoaded) return;
+
+    // Skip the loader on repeat visits within the same session (better UX, perf)
+    try {
+      if (typeof window !== "undefined" && sessionStorage.getItem("amris-loaded")) {
+        setLoaded(true);
+        return;
+      }
+    } catch {
+      // sessionStorage may be unavailable (private browsing) — fall through
+    }
+
+    // Respect reduced-motion preference: shorter loader
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduce ? 600 : 2600; // 0.6s on reduced motion, 2.6s otherwise
+
     let raf = 0;
     const start = performance.now();
-    const duration = 2600; // 2.6s — slow, elegant
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -28,7 +44,14 @@ export default function LoadingScreen() {
         raf = requestAnimationFrame(tick);
       } else {
         // small breath, then reveal
-        setTimeout(() => setLoaded(true), 350);
+        setTimeout(() => {
+          setLoaded(true);
+          try {
+            sessionStorage.setItem("amris-loaded", "1");
+          } catch {
+            /* ignore */
+          }
+        }, reduce ? 0 : 350);
       }
     };
     raf = requestAnimationFrame(tick);
