@@ -26,20 +26,22 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Amri's — Every Thread Has A Story",
   description:
-    "Amri's is the creative identity of Amrutha — a personal luxury house celebrating handpicked heirloom textiles, transformed into one-of-a-kind creations. Discover the Houses of Drupathi Vastra and Crochet.",
+    "Amri's is the creative identity of Amritha — a personal luxury house celebrating handpicked heirloom textiles, transformed into one-of-a-kind creations. Discover the Houses of Drupati Vasthra and Crochet.",
   keywords: [
     "Amri's",
-    "Drupathi Vastra",
+    "Drupati Vasthra",
+    "Amritha",
     "luxury sarees",
     "Kanchipuram silk",
     "Banarasi",
+    "Chikankari",
     "handcrafted sarees",
     "Indian textiles",
     "custom sarees",
     "slow luxury",
     "atelier",
   ],
-  authors: [{ name: "Amri's — House of Amrutha" }],
+  authors: [{ name: "Amri's — House of Amritha" }],
   icons: {
     icon: "/favicon.svg",
   },

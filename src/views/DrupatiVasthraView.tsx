@@ -12,24 +12,25 @@ import {
   PaisleyMotif,
   LotusOrnament,
   CornerFlourish,
-  DrupathiMonogram,
+  DrupatiMonogram,
   TasselMotif,
 } from "@/components/luxury/Ornaments";
+import { BRAND, phoneHref, whatsappHref } from "@/lib/brand";
 
 const TIMELINE = [
   {
     step: "01",
     title: "The Village",
-    body: "It begins in a weaving town — Kanchipuram, Banaras, Chanderi, Maheshwar, Pochampally, the Kerala coast, the tussar belt. A place where the rhythm of the loom has not changed in centuries, and where the air carries the scent of dyed yarn and old wood.",
+    body: "It begins in a weaving town — Kanchipuram, Banaras, Pochampally, the Kerala coast, the chikankari workshops of Lucknow. A place where the rhythm of the loom or the needle has not changed in centuries, and where the air carries the scent of dyed yarn and old wood.",
   },
   {
     step: "02",
     title: "The Master Weaver",
-    body: "Amrutha sits beside the weaver — sometimes for hours, sometimes across multiple visits — learning the lineage of the weave, the technique, the motif vocabulary, the dye tradition. She does not buy a saree; she chooses one she has understood.",
+    body: "Amritha sits beside the weaver — sometimes for hours, sometimes across multiple visits — learning the lineage of the weave, the technique, the motif vocabulary, the dye tradition. She does not buy a saree; she chooses one she has understood.",
   },
   {
     step: "03",
-    title: "Handpicked by Amrutha",
+    title: "Handpicked by Amritha",
     body: "From dozens of finished pieces on the loom, she lifts one. Only one. The choice is instinctive and slow — based on fall, weight, the way light moves across the weave, and the quiet certainty that this textile deserves a singular life.",
   },
   {
@@ -62,30 +63,6 @@ const SAREE_TYPES = [
     body: "Mughal-inspired brocade jaals in fine katan silk, woven with intricate kalgis and hunting scenes — the storied silk of Varanasi, often considered the most romantic weave in India.",
   },
   {
-    name: "Chanderi",
-    region: "Madhya Pradesh",
-    palette: "sage" as const,
-    pattern: "dots" as const,
-    image: "/images/saree-chanderi.jpg",
-    body: "Light as air, woven with silk warp and cotton weft, scattered with delicate gold butis — the featherweight Chanderi is a summer heirloom of subtle, breathable elegance.",
-  },
-  {
-    name: "Maheshwari",
-    region: "Madhya Pradesh",
-    palette: "teal" as const,
-    pattern: "weave" as const,
-    image: "/images/saree-maheshwari.jpg",
-    body: "Reversible borders, geometric floral motifs, and a famously crisp drape — the Maheshwari was designed by a queen for everyday luxury, and remains the most versatile silk in central India.",
-  },
-  {
-    name: "Tussar Silk",
-    region: "Bhagalpur",
-    palette: "beige" as const,
-    pattern: "paisley" as const,
-    image: "/images/saree-tussar.jpg",
-    body: "Wild silk, naturally gold, with a slubby texture that catches light unevenly — handpainted with flora, fauna, and folk motifs in the earthy palettes of eastern India.",
-  },
-  {
     name: "Pochampally",
     region: "Telangana",
     palette: "emerald" as const,
@@ -102,20 +79,20 @@ const SAREE_TYPES = [
     body: "Pure cream cotton with a handwoven antique gold zari kasavu border — the iconic mundu of Kerala, an exercise in restraint, in negative space, in quiet ceremony.",
   },
   {
-    name: "Linen",
-    region: "Contemporary",
-    palette: "sage" as const,
-    pattern: "weave" as const,
-    image: "/images/saree-linen.jpg",
-    body: "Handwoven linen with subtle gold thread work — a modern, breathable option for the woman who wants the structure of a saree with the ease of a summer garment.",
-  },
-  {
     name: "Pure Cotton",
     region: "Handloom",
     palette: "olive" as const,
     pattern: "floral" as const,
     image: "/images/saree-cotton.jpg",
     body: "Handspun, handwoven pure cotton with traditional gold block-printed florals — the most honest, most wearable, and most quietly luxurious everyday textile in the house.",
+  },
+  {
+    name: "Chikankari",
+    region: "Lucknow",
+    palette: "ivory" as const,
+    pattern: "floral" as const,
+    image: "/images/saree-chikankari.jpg",
+    body: "The hand-embroidered white-on-white shadow work of Lucknow — delicate floral and paisley stitches on sheer muslin or viscose, where every thread is pulled by hand and the negative space becomes the design.",
   },
 ];
 
@@ -157,7 +134,7 @@ const CUSTOMIZATIONS = [
   },
   {
     name: "Personal Styling",
-    desc: "A conversation with Amrutha about occasion, palette, jewellery, and drape — a complete styling brief.",
+    desc: "A conversation with Amritha about occasion, palette, jewellery, and drape — a complete styling brief.",
     icon: "style",
   },
 ];
@@ -172,7 +149,7 @@ const WHY_CHOOSE = [
   "Timeless",
 ];
 
-export default function DrupathiVastraView() {
+export default function DrupatiVasthraView() {
   const { setView } = useNavigation();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -240,7 +217,7 @@ export default function DrupathiVastraView() {
               className="text-[#d4af37] tracking-luxe uppercase text-[0.62rem]"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              House No. 01 · Drupathi Vastra
+              House No. 01 · Drupati Vasthra
             </span>
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d4af37]" />
           </motion.div>
@@ -272,7 +249,7 @@ export default function DrupathiVastraView() {
               fontWeight: 300,
             }}
           >
-            A Drupathi Vastra saree is not bought. It is composed — from
+            A Drupati Vasthra saree is not bought. It is composed — from
             village, to weaver, to curator, to your hands. Every step is
             deliberate, every step is human, every step is irreversible.
           </motion.p>
@@ -357,7 +334,7 @@ export default function DrupathiVastraView() {
                 className="mt-8 mx-auto max-w-2xl text-[#c9bfa8] leading-relaxed"
                 style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "1rem" }}
               >
-                Every Drupathi Vastra saree travels the same road — a road
+                Every Drupati Vasthra saree travels the same road — a road
                 measured in months, not minutes, and walked by hand at every
                 stage.
               </p>
@@ -463,7 +440,7 @@ export default function DrupathiVastraView() {
                         {i === 2 && (
                           <LuxuryImage
                             src="/images/atelier-portrait.jpg"
-                            alt="Amrutha handpicking a textile from the loom"
+                            alt="Amritha handpicking a textile from the loom"
                             palette="emerald"
                             pattern="dots"
                             ratio="landscape"
@@ -525,7 +502,7 @@ export default function DrupathiVastraView() {
             </Reveal>
             <HeadlineReveal
               as="h2"
-              text="Nine weaves. Nine lineages."
+              text="Six weaves. Six lineages."
               className="text-[#f5f0e6] text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.1] tracking-[-0.01em]"
             />
             <Reveal delay={0.3}>
@@ -534,7 +511,7 @@ export default function DrupathiVastraView() {
                 style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "1rem" }}
               >
                 Each weave in the house carries the fingerprint of its
-                region — its dyes, its motifs, its loom, its weavers. Amrutha
+                region — its dyes, its motifs, its loom, its weavers. Amritha
                 knows them all by hand.
               </p>
             </Reveal>
@@ -663,7 +640,7 @@ export default function DrupathiVastraView() {
       <section className="relative py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
         {/* Decorative monogram */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#d4af37] opacity-[0.04] pointer-events-none">
-          <DrupathiMonogram className="w-[640px] h-[640px]" />
+          <DrupatiMonogram className="w-[640px] h-[640px]" />
         </div>
 
         <div className="mx-auto max-w-[1100px] px-6 sm:px-10 lg:px-16 relative">
@@ -736,9 +713,9 @@ export default function DrupathiVastraView() {
               className="mt-10 mx-auto max-w-2xl text-[#e8dcc4] leading-relaxed"
               style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "1.05rem" }}
             >
-              Every Drupathi Vastra creation begins with a conversation.
+              Every Drupati Vasthra creation begins with a conversation.
               Tell us about the occasion, the palette you love, the memories
-              you want woven in — and Amrutha will begin the slow work of
+              you want woven in — and Amritha will begin the slow work of
               finding, choosing, and shaping a textile that exists for you alone.
             </p>
           </Reveal>
@@ -746,19 +723,55 @@ export default function DrupathiVastraView() {
           <Reveal delay={0.5}>
             <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-5">
               <a
-                href="mailto:atelier@amris.in?subject=A%20new%20creation%20for%20me"
+                href={`mailto:${BRAND.email}?subject=${encodeURIComponent("A new creation — Drupati Vasthra")}`}
                 data-cursor="button"
                 className="btn-gold"
               >
                 Begin a Conversation
               </a>
-              <button
-                onClick={() => setView("home")}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-cursor="button"
                 className="btn-outline-gold"
               >
-                Return to Amri&apos;s
-              </button>
+                Message on WhatsApp
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Contact strip */}
+          <Reveal delay={0.6}>
+            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3 text-[#c9bfa8]">
+              <a
+                href={`mailto:${BRAND.email}`}
+                data-cursor="link"
+                className="link-luxe text-sm"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {BRAND.email}
+              </a>
+              <span className="hidden sm:inline text-[#d4af37]">·</span>
+              <a
+                href={phoneHref}
+                data-cursor="link"
+                className="link-luxe text-sm"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {BRAND.phoneDisplay}
+              </a>
+              <span className="hidden sm:inline text-[#d4af37]">·</span>
+              <a
+                href={BRAND.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                className="link-luxe text-sm text-[#f0e68c]"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {BRAND.instagramHandle}
+              </a>
             </div>
           </Reveal>
 

@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigation } from "@/store/navigation";
 import HomeView from "@/views/HomeView";
-import DrupathiVastraView from "@/views/DrupathiVastraView";
+import DrupatiVasthraView from "@/views/DrupatiVasthraView";
 import CrochetView from "@/views/CrochetView";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
@@ -36,7 +36,7 @@ export default function Home() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
               {view === "home" && <HomeView />}
-              {view === "drupathi-vastra" && <DrupathiVastraView />}
+              {view === "drupati-vasthra" && <DrupatiVasthraView />}
               {view === "crochet" && <CrochetView />}
             </motion.div>
           </AnimatePresence>

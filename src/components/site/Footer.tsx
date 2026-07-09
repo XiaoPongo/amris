@@ -1,6 +1,7 @@
 "use client";
 
 import { useNavigation, type ViewKey } from "@/store/navigation";
+import { BRAND, phoneHref, whatsappHref } from "@/lib/brand";
 import {
   WovenBorderStrip,
   GoldFloralDivider,
@@ -10,7 +11,6 @@ import {
 
 export default function Footer() {
   const { setView } = useNavigation();
-
   const year = new Date().getFullYear();
 
   return (
@@ -25,24 +25,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-5">
-            <div
-              className="text-gold-gradient"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "2.4rem",
-                fontWeight: 500,
-                letterSpacing: "0.14em",
-                lineHeight: 1,
-              }}
-            >
-              Amri&apos;s
-            </div>
+            {/* Official wordmark logo */}
+            <img
+              src={BRAND.logoWordmark}
+              alt="Amri's"
+              className="h-14 w-auto mb-5 object-contain"
+              style={{ filter: "drop-shadow(0 1px 6px rgba(212,175,55,0.25))" }}
+            />
             <p
-              className="mt-5 text-[#c9bfa8] max-w-sm leading-relaxed"
+              className="text-[#c9bfa8] max-w-sm leading-relaxed"
               style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem" }}
             >
-              The creative identity of Amrutha. A personal luxury house
-              celebrating handpicked heirloom textiles, transformed into
+              The creative identity of {BRAND.founderName}. A personal luxury
+              house celebrating handpicked heirloom textiles, transformed into
               one-of-a-kind creations — never repeated, never mass produced.
             </p>
             <div className="mt-6 flex items-center gap-3 text-[#d4af37]">
@@ -67,12 +62,12 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <button
-                  onClick={() => setView("drupathi-vastra")}
+                  onClick={() => setView("drupati-vasthra")}
                   data-cursor="link"
                   className="link-luxe text-[#c9bfa8] text-sm"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  Drupathi Vastra
+                  {BRAND.houseDrupati}
                 </button>
               </li>
               <li>
@@ -82,7 +77,7 @@ export default function Footer() {
                   className="link-luxe text-[#c9bfa8] text-sm"
                   style={{ fontFamily: "var(--font-inter)" }}
                 >
-                  House of Crochet
+                  {BRAND.houseCrochet}
                 </button>
               </li>
               <li>
@@ -98,7 +93,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Atelier */}
+          {/* Atelier — Contact */}
           <div className="md:col-span-4">
             <h4
               className="text-[0.65rem] tracking-luxe-sm uppercase text-[#d4af37] mb-5"
@@ -107,20 +102,54 @@ export default function Footer() {
               The Atelier
             </h4>
             <p
-              className="text-[#c9bfa8] text-sm leading-relaxed mb-4"
+              className="text-[#c9bfa8] text-sm leading-relaxed mb-5"
               style={{ fontFamily: "var(--font-inter)" }}
             >
               By appointment. Each creation begins with a conversation —
               share your story, and we will shape textiles around it.
             </p>
-            <a
-              href="mailto:atelier@amris.in"
-              data-cursor="link"
-              className="link-luxe text-[#f0e68c] text-sm"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              atelier@amris.in
-            </a>
+            <ul className="space-y-3 text-sm" style={{ fontFamily: "var(--font-inter)" }}>
+              <li>
+                <a
+                  href={`mailto:${BRAND.email}`}
+                  data-cursor="link"
+                  className="link-luxe text-[#f0e68c] break-all"
+                >
+                  {BRAND.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={phoneHref}
+                  data-cursor="link"
+                  className="link-luxe text-[#e8dcc4]"
+                >
+                  {BRAND.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  className="link-luxe text-[#e8dcc4]"
+                >
+                  WhatsApp · {BRAND.whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  className="link-luxe text-[#f0e68c]"
+                >
+                  Instagram · {BRAND.instagramHandle}
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -137,7 +166,7 @@ export default function Footer() {
               className="text-[0.7rem] tracking-luxe-sm uppercase"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              © {year} Amri&apos;s · House of Amrutha
+              © {year} Amri&apos;s · House of {BRAND.founderName}
             </span>
           </div>
           <div

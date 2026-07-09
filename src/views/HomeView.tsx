@@ -13,8 +13,9 @@ import {
   LotusOrnament,
   MandalaRing,
   AmriMonogram,
-  DrupathiMonogram,
+  DrupatiMonogram,
 } from "@/components/luxury/Ornaments";
+import { BRAND } from "@/lib/brand";
 
 export default function HomeView() {
   const { setView } = useNavigation();
@@ -90,7 +91,7 @@ export default function HomeView() {
               className="text-[#d4af37] tracking-luxe uppercase text-[0.62rem]"
               style={{ fontFamily: "var(--font-inter)" }}
             >
-              The House of Amrutha
+              The House of {BRAND.founderName}
             </span>
             <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d4af37]" />
           </motion.div>
@@ -140,11 +141,11 @@ export default function HomeView() {
             className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-5"
           >
             <button
-              onClick={() => setView("drupathi-vastra")}
+              onClick={() => setView("drupati-vasthra")}
               data-cursor="button"
               className="btn-gold"
             >
-              Explore Drupathi Vastra
+              Explore {BRAND.houseDrupati}
             </button>
             <button
               onClick={() => {
@@ -200,7 +201,7 @@ export default function HomeView() {
                 <div className="relative">
                   <LuxuryImage
                     src="/images/atelier-portrait.jpg"
-                    alt="Amrutha examining a handpicked heirloom textile in her atelier"
+                    alt="Amritha examining a handpicked heirloom textile in her atelier"
                     palette="emerald"
                     pattern="floral"
                     ratio="portrait"
@@ -215,7 +216,7 @@ export default function HomeView() {
                     className="mt-5 text-[0.7rem] tracking-luxe-sm uppercase text-[#c9bfa8]"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
-                    Amrutha · Founder & Curator
+                    Amritha · Founder & Curator
                   </div>
                 </div>
               </Reveal>
@@ -243,10 +244,10 @@ export default function HomeView() {
                     className="text-[#e8dcc4] leading-[1.9] text-[1.05rem]"
                     style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
                   >
-                    Amri&apos;s is the creative identity of Amrutha — a personal
+                    Amri&apos;s is the creative identity of Amritha — a personal
                     luxury house built around a single belief: that a textile
                     is not a product, but a living archive of hands, regions,
-                    and centuries of craft. Each season, Amrutha travels
+                    and centuries of craft. Each season, Amritha travels
                     through the weaving towns of India, walking the same
                     streets her grandmother&apos;s generation once did, sitting
                     beside master artisans whose families have practiced a
@@ -260,13 +261,12 @@ export default function HomeView() {
                     style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
                   >
                     She visits the looms of Kanchipuram and Banaras, the
-                    airy sheds of Chanderi and Maheshwar, the ikat yards of
-                    Pochampally, the cotton villages of Kerala, the tussar
-                    belts of the east. She listens. She learns the lineage of
-                    a weave before she ever lifts a saree from its folds. And
-                    when she chooses, she chooses one — only ever one — because
-                    the work of a master weaver should never be repeated, only
-                    honoured.
+                    ikat yards of Pochampally, the cotton villages of Kerala,
+                    the chikankari workshops of Lucknow. She listens. She
+                    learns the lineage of a weave before she ever lifts a
+                    saree from its folds. And when she chooses, she chooses
+                    one — only ever one — because the work of a master
+                    weaver should never be repeated, only honoured.
                   </p>
                 </Reveal>
 
@@ -301,12 +301,10 @@ export default function HomeView() {
                       "Banaras",
                       "Varanasi",
                       "Vizag",
-                      "Chanderi",
-                      "Maheshwar",
                       "Coimbatore",
                       "Pochampally",
                       "Kerala",
-                      "Tussar Belt",
+                      "Lucknow",
                     ].map((place, i) => (
                       <motion.span
                         key={place}
@@ -318,7 +316,7 @@ export default function HomeView() {
                         style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.05rem" }}
                       >
                         {place}
-                        {i < 9 && (
+                        {i < 7 && (
                           <span className="text-[#d4af37] ml-6 not-italic">·</span>
                         )}
                       </motion.span>
@@ -427,24 +425,24 @@ export default function HomeView() {
                 style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "1rem" }}
               >
                 Amri&apos;s is the parent identity — the artistic vision of
-                Amrutha. The Houses are expressions of that vision, each with
+                Amritha. The Houses are expressions of that vision, each with
                 its own craft, its own story, its own discipline.
               </p>
             </Reveal>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Drupathi Vastra */}
+            {/* Drupati Vasthra */}
             <Reveal y={40}>
               <button
-                onClick={() => setView("drupathi-vastra")}
+                onClick={() => setView("drupati-vasthra")}
                 data-cursor="button"
                 className="luxe-card group block w-full text-left p-1 border border-[rgba(212,175,55,0.22)] bg-[rgba(20,57,43,0.3)]"
               >
                 <div className="relative overflow-hidden">
                   <LuxuryImage
                     src="/images/dv-hero.jpg"
-                    alt="Handwoven silk with antique gold zari — House of Drupathi Vastra"
+                    alt="Handwoven silk with antique gold zari — House of Drupati Vasthra"
                     palette="emerald"
                     pattern="floral"
                     ratio="landscape"
@@ -460,7 +458,7 @@ export default function HomeView() {
                   />
                   {/* Monogram */}
                   <div className="absolute top-6 right-6 text-[#d4af37] opacity-90 group-hover:scale-110 transition-transform duration-700">
-                    <DrupathiMonogram className="w-14 h-14" />
+                    <DrupatiMonogram className="w-14 h-14" />
                   </div>
                   {/* Bottom content */}
                   <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
@@ -474,7 +472,7 @@ export default function HomeView() {
                       className="text-[#f5f0e6] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.05]"
                       style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
                     >
-                      Drupathi Vastra
+                      Drupati Vasthra
                     </h3>
                     <p
                       className="mt-3 text-[#e8dcc4] leading-relaxed max-w-md"
@@ -591,7 +589,7 @@ export default function HomeView() {
 const BELIEFS = [
   {
     title: "Curated by Hand",
-    body: "Every textile is personally selected by Amrutha from the looms of master artisans across India. No agent, no catalogue, no shortcut — only the slow, deliberate act of choosing one piece from a thousand, because that one spoke.",
+    body: "Every textile is personally selected by Amritha from the looms of master artisans across India. No agent, no catalogue, no shortcut — only the slow, deliberate act of choosing one piece from a thousand, because that one spoke.",
     tag: "Selected, not sourced",
   },
   {

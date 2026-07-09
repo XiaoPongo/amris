@@ -1,0 +1,608 @@
+     1→"use client";
+     2→
+     3→import { motion, useScroll, useTransform } from "framer-motion";
+     4→import { useRef } from "react";
+     5→import { useNavigation } from "@/store/navigation";
+     6→import { Reveal, HeadlineReveal, StaggerGroup, StaggerItem } from "@/components/luxury/Reveal";
+     7→import LuxuryImage from "@/components/luxury/LuxuryImage";
+     8→import {
+     9→  WovenBorderStrip,
+    10→  GoldFloralDivider,
+    11→  CottonBloom,
+    12→  PaisleyMotif,
+    13→  LotusOrnament,
+    14→  MandalaRing,
+    15→  AmriMonogram,
+    16→  DrupathiMonogram,
+    17→} from "@/components/luxury/Ornaments";
+    18→
+    19→export default function HomeView() {
+    20→  const { setView } = useNavigation();
+    21→  const heroRef = useRef<HTMLElement>(null);
+    22→  const { scrollYProgress: heroProgress } = useScroll({
+    23→    target: heroRef,
+    24→    offset: ["start start", "end start"],
+    25→  });
+    26→  const heroImageY = useTransform(heroProgress, [0, 1], ["0%", "20%"]);
+    27→  const heroTextY = useTransform(heroProgress, [0, 1], ["0%", "30%"]);
+    28→  const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
+    29→
+    30→  return (
+    31→    <div className="relative">
+    32→      {/* ============================ HERO ============================ */}
+    33→      <section
+    34→        ref={heroRef}
+    35→        className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
+    36→      >
+    37→        {/* Background image with parallax */}
+    38→        <motion.div
+    39→          style={{ y: heroImageY }}
+    40→          className="absolute inset-0 -z-10"
+    41→        >
+    42→          <LuxuryImage
+    43→            src="/images/hero-silk.jpg"
+    44→            alt="Draped emerald silk with antique gold zari embroidery"
+    45→            palette="emerald"
+    46→            pattern="weave"
+    47→            ratio="wide"
+    48→            parallax
+    49→            className="absolute inset-0 w-full h-full !aspect-auto"
+    50→          />
+    51→        </motion.div>
+    52→
+    53→        {/* Dark overlay for legibility */}
+    54→        <div
+    55→          className="absolute inset-0 -z-10"
+    56→          style={{
+    57→            background:
+    58→              "linear-gradient(180deg, rgba(15,46,34,0.55) 0%, rgba(15,46,34,0.35) 40%, rgba(15,46,34,0.75) 100%)",
+    59→          }}
+    60→        />
+    61→
+    62→        {/* Floating mandala decoration */}
+    63→        <motion.div
+    64→          initial={{ opacity: 0, rotate: -20 }}
+    65→          animate={{ opacity: 0.12, rotate: 0 }}
+    66→          transition={{ duration: 3, ease: [0.22, 1, 0.36, 1] }}
+    67→          className="absolute right-[-180px] top-[10%] text-[#d4af37] hidden lg:block"
+    68→        >
+    69→          <motion.div
+    70→            animate={{ rotate: 360 }}
+    71→            transition={{ duration: 240, repeat: Infinity, ease: "linear" }}
+    72→          >
+    73→            <MandalaRing className="w-[520px] h-[520px]" />
+    74→          </motion.div>
+    75→        </motion.div>
+    76→
+    77→        <motion.div
+    78→          style={{ y: heroTextY, opacity: heroOpacity }}
+    79→          className="relative z-10 max-w-[1100px] mx-auto px-6 sm:px-10 lg:px-16 text-center pt-20"
+    80→        >
+    81→          {/* Eyebrow */}
+    82→          <motion.div
+    83→            initial={{ opacity: 0, y: 12 }}
+    84→            animate={{ opacity: 1, y: 0 }}
+    85→            transition={{ delay: 1.4, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+    86→            className="flex items-center justify-center gap-4 mb-8"
+    87→          >
+    88→            <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#d4af37]" />
+    89→            <span
+    90→              className="text-[#d4af37] tracking-luxe uppercase text-[0.62rem]"
+    91→              style={{ fontFamily: "var(--font-inter)" }}
+    92→            >
+    93→              The House of Amrutha
+    94→            </span>
+    95→            <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d4af37]" />
+    96→          </motion.div>
+    97→
+    98→          {/* Headline */}
+    99→          <motion.h1
+   100→            initial={{ opacity: 0 }}
+   101→            animate={{ opacity: 1 }}
+   102→            transition={{ delay: 1.6, duration: 1.4 }}
+   103→            className="text-[#f5f0e6] leading-[0.95] tracking-[-0.02em]"
+   104→            style={{
+   105→              fontFamily: "var(--font-cormorant)",
+   106→              fontSize: "clamp(3.2rem, 9vw, 8rem)",
+   107→              fontWeight: 400,
+   108→            }}
+   109→          >
+   110→            Every Thread
+   111→            <br />
+   112→            <span className="text-gold-shimmer italic" style={{ fontWeight: 400 }}>
+   113→              Has A Story
+   114→            </span>
+   115→          </motion.h1>
+   116→
+   117→          {/* Subheading */}
+   118→          <motion.p
+   119→            initial={{ opacity: 0, y: 16 }}
+   120→            animate={{ opacity: 1, y: 0 }}
+   121→            transition={{ delay: 2.2, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+   122→            className="mt-10 mx-auto max-w-2xl text-[#e8dcc4] leading-relaxed"
+   123→            style={{
+   124→              fontFamily: "var(--font-inter)",
+   125→              fontSize: "clamp(0.95rem, 1.4vw, 1.1rem)",
+   126→              fontWeight: 300,
+   127→              letterSpacing: "0.02em",
+   128→            }}
+   129→          >
+   130→            Handpicked heirloom textiles transformed into one-of-a-kind
+   131→            creations, crafted exclusively for you — never repeated, never
+   132→            mass produced.
+   133→          </motion.p>
+   134→
+   135→          {/* CTAs */}
+   136→          <motion.div
+   137→            initial={{ opacity: 0, y: 18 }}
+   138→            animate={{ opacity: 1, y: 0 }}
+   139→            transition={{ delay: 2.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+   140→            className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-5"
+   141→          >
+   142→            <button
+   143→              onClick={() => setView("drupathi-vastra")}
+   144→              data-cursor="button"
+   145→              className="btn-gold"
+   146→            >
+   147→              Explore Drupathi Vastra
+   148→            </button>
+   149→            <button
+   150→              onClick={() => {
+   151→                const el = document.getElementById("philosophy");
+   152→                el?.scrollIntoView({ behavior: "smooth", block: "start" });
+   153→              }}
+   154→              data-cursor="button"
+   155→              className="btn-outline-gold"
+   156→            >
+   157→              Discover Our Philosophy
+   158→            </button>
+   159→          </motion.div>
+   160→        </motion.div>
+   161→
+   162→        {/* Scroll indicator */}
+   163→        <motion.div
+   164→          initial={{ opacity: 0 }}
+   165→          animate={{ opacity: 1 }}
+   166→          transition={{ delay: 3.4, duration: 1 }}
+   167→          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
+   168→        >
+   169→          <span
+   170→            className="text-[#c9bfa8] tracking-luxe uppercase text-[0.55rem]"
+   171→            style={{ fontFamily: "var(--font-inter)" }}
+   172→          >
+   173→            Scroll
+   174→          </span>
+   175→          <motion.div
+   176→            animate={{ y: [0, 8, 0] }}
+   177→            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+   178→            className="w-px h-10 bg-gradient-to-b from-[#d4af37] to-transparent"
+   179→          />
+   180→        </motion.div>
+   181→      </section>
+   182→
+   183→      {/* ===================== WOVEN BORDER DIVIDER ===================== */}
+   184→      <div className="text-[#d4af37] relative">
+   185→        <WovenBorderStrip className="w-full h-[22px] block" />
+   186→      </div>
+   187→
+   188→      {/* ===================== WHO IS AMRI'S ===================== */}
+   189→      <section id="philosophy" className="relative py-32 lg:py-48 overflow-hidden">
+   190→        {/* Faint paisley decoration */}
+   191→        <div className="absolute left-[-40px] top-1/3 text-[#d4af37] opacity-[0.08] pointer-events-none">
+   192→          <PaisleyMotif className="w-32 h-48" />
+   193→        </div>
+   194→
+   195→        <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+   196→          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+   197→            {/* Image column */}
+   198→            <div className="lg:col-span-5 order-2 lg:order-1">
+   199→              <Reveal y={40}>
+   200→                <div className="relative">
+   201→                  <LuxuryImage
+   202→                    src="/images/atelier-portrait.jpg"
+   203→                    alt="Amrutha examining a handpicked heirloom textile in her atelier"
+   204→                    palette="emerald"
+   205→                    pattern="floral"
+   206→                    ratio="portrait"
+   207→                    className="border border-[rgba(212,175,55,0.22)]"
+   208→                  />
+   209→                  {/* Floating cotton bloom accent */}
+   210→                  <div className="absolute -top-6 -right-6 text-[#d4af37] animate-float-silk">
+   211→                    <CottonBloom className="w-16 h-16" />
+   212→                  </div>
+   213→                  {/* Caption */}
+   214→                  <div
+   215→                    className="mt-5 text-[0.7rem] tracking-luxe-sm uppercase text-[#c9bfa8]"
+   216→                    style={{ fontFamily: "var(--font-inter)" }}
+   217→                  >
+   218→                    Amrutha · Founder & Curator
+   219→                  </div>
+   220→                </div>
+   221→              </Reveal>
+   222→            </div>
+   223→
+   224→            {/* Text column */}
+   225→            <div className="lg:col-span-7 order-1 lg:order-2">
+   226→              <Reveal>
+   227→                <div className="flex items-center gap-3 mb-6">
+   228→                  <CottonBloom className="w-4 h-4 text-[#d4af37]" />
+   229→                  <span className="eyebrow">Who is Amri&apos;s?</span>
+   230→                </div>
+   231→              </Reveal>
+   232→
+   233→              <HeadlineReveal
+   234→                as="h2"
+   235→                text="She does not simply sell sarees. She travels India in search of extraordinary textiles."
+   236→                className="text-[#f5f0e6] leading-[1.1] tracking-[-0.01em]"
+   237→                delay={0.1}
+   238→              />
+   239→
+   240→              <div className="mt-10 space-y-6">
+   241→                <Reveal delay={0.4}>
+   242→                  <p
+   243→                    className="text-[#e8dcc4] leading-[1.9] text-[1.05rem]"
+   244→                    style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
+   245→                  >
+   246→                    Amri&apos;s is the creative identity of Amrutha — a personal
+   247→                    luxury house built around a single belief: that a textile
+   248→                    is not a product, but a living archive of hands, regions,
+   249→                    and centuries of craft. Each season, Amrutha travels
+   250→                    through the weaving towns of India, walking the same
+   251→                    streets her grandmother&apos;s generation once did, sitting
+   252→                    beside master artisans whose families have practiced a
+   253→                    single weave for ten, twelve, sometimes fifteen generations.
+   254→                  </p>
+   255→                </Reveal>
+   256→
+   257→                <Reveal delay={0.55}>
+   258→                  <p
+   259→                    className="text-[#e8dcc4] leading-[1.9] text-[1.05rem]"
+   260→                    style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
+   261→                  >
+   262→                    She visits the looms of Kanchipuram and Banaras, the
+   263→                    airy sheds of Chanderi and Maheshwar, the ikat yards of
+   264→                    Pochampally, the cotton villages of Kerala, the tussar
+   265→                    belts of the east. She listens. She learns the lineage of
+   266→                    a weave before she ever lifts a saree from its folds. And
+   267→                    when she chooses, she chooses one — only ever one — because
+   268→                    the work of a master weaver should never be repeated, only
+   269→                    honoured.
+   270→                  </p>
+   271→                </Reveal>
+   272→
+   273→                <Reveal delay={0.7}>
+   274→                  <p
+   275→                    className="text-[#e8dcc4] leading-[1.9] text-[1.05rem]"
+   276→                    style={{ fontFamily: "var(--font-inter)", fontWeight: 300 }}
+   277→                  >
+   278→                    What returns to the atelier is then shaped — by hand, by
+   279→                    intent, by the story of the person who will one day wear
+   280→                    it. Embroidery, hand painting, crochet detailing,
+   281→                    handmade tassels, custom borders, personalized blouses —
+   282→                    every transformation is a dialogue between the textile
+   283→                    and its future owner. No two creations are alike. No two
+   284→                    will ever be alike. This is the only rule of the house.
+   285→                  </p>
+   286→                </Reveal>
+   287→              </div>
+   288→
+   289→              {/* Travel locations */}
+   290→              <Reveal delay={0.85}>
+   291→                <div className="mt-12 pt-8 border-t border-[rgba(212,175,55,0.18)]">
+   292→                  <div
+   293→                    className="text-[0.62rem] tracking-luxe uppercase text-[#d4af37] mb-5"
+   294→                    style={{ fontFamily: "var(--font-inter)" }}
+   295→                  >
+   296→                    She has walked among the looms of
+   297→                  </div>
+   298→                  <div className="flex flex-wrap gap-x-6 gap-y-3">
+   299→                    {[
+   300→                      "Kanchipuram",
+   301→                      "Banaras",
+   302→                      "Varanasi",
+   303→                      "Vizag",
+   304→                      "Chanderi",
+   305→                      "Maheshwar",
+   306→                      "Coimbatore",
+   307→                      "Pochampally",
+   308→                      "Kerala",
+   309→                      "Tussar Belt",
+   310→                    ].map((place, i) => (
+   311→                      <motion.span
+   312→                        key={place}
+   313→                        initial={{ opacity: 0, y: 8 }}
+   314→                        whileInView={{ opacity: 1, y: 0 }}
+   315→                        viewport={{ once: true }}
+   316→                        transition={{ delay: 0.05 * i, duration: 0.8 }}
+   317→                        className="text-[#c9bfa8] text-sm italic"
+   318→                        style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.05rem" }}
+   319→                      >
+   320→                        {place}
+   321→                        {i < 9 && (
+   322→                          <span className="text-[#d4af37] ml-6 not-italic">·</span>
+   323→                        )}
+   324→                      </motion.span>
+   325→                    ))}
+   326→                  </div>
+   327→                </div>
+   328→              </Reveal>
+   329→            </div>
+   330→          </div>
+   331→        </div>
+   332→      </section>
+   333→
+   334→      {/* ===================== WHAT WE BELIEVE ===================== */}
+   335→      <section className="relative py-32 lg:py-48 silk-texture-soft border-y border-[rgba(212,175,55,0.18)]">
+   336→        <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+   337→          <div className="text-center mb-20">
+   338→            <Reveal>
+   339→              <div className="flex items-center justify-center gap-4 mb-6">
+   340→                <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#d4af37]" />
+   341→                <span className="eyebrow">What We Believe</span>
+   342→                <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#d4af37]" />
+   343→              </div>
+   344→            </Reveal>
+   345→            <HeadlineReveal
+   346→              as="h2"
+   347→              text="Three principles. One philosophy."
+   348→              className="text-[#f5f0e6] text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.1] tracking-[-0.01em]"
+   349→            />
+   350→            <Reveal delay={0.3}>
+   351→              <div className="mt-10 mx-auto max-w-md">
+   352→                <GoldFloralDivider className="w-full h-[30px] text-[#d4af37]" />
+   353→              </div>
+   354→            </Reveal>
+   355→          </div>
+   356→
+   357→          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10" stagger={0.18}>
+   358→            {BELIEFS.map((b, i) => (
+   359→              <StaggerItem key={b.title}>
+   360→                <div className="luxe-card group h-full p-10 lg:p-12 border border-[rgba(212,175,55,0.22)] bg-[rgba(20,57,43,0.4)] backdrop-blur-sm">
+   361→                  {/* Numbered ornament */}
+   362→                  <div className="flex items-center justify-between mb-8">
+   363→                    <span
+   364→                      className="text-gold-gradient"
+   365→                      style={{
+   366→                        fontFamily: "var(--font-cormorant)",
+   367→                        fontSize: "3rem",
+   368→                        fontWeight: 400,
+   369→                        lineHeight: 1,
+   370→                      }}
+   371→                    >
+   372→                      {String(i + 1).padStart(2, "0")}
+   373→                    </span>
+   374→                    <LotusOrnament className="w-12 h-9 text-[#d4af37] opacity-70 group-hover:opacity-100 transition-opacity duration-700" />
+   375→                  </div>
+   376→
+   377→                  <h3
+   378→                    className="text-[#f5f0e6] text-[1.8rem] leading-[1.1] mb-5"
+   379→                    style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
+   380→                  >
+   381→                    {b.title}
+   382→                  </h3>
+   383→
+   384→                  <p
+   385→                    className="text-[#c9bfa8] leading-[1.8]"
+   386→                    style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "0.95rem" }}
+   387→                  >
+   388→                    {b.body}
+   389→                  </p>
+   390→
+   391→                  {/* Bottom gold accent */}
+   392→                  <div className="mt-8 flex items-center gap-2">
+   393→                    <span className="h-px w-8 bg-[#d4af37]" />
+   394→                    <span
+   395→                      className="text-[#d4af37] tracking-luxe-sm uppercase text-[0.6rem]"
+   396→                      style={{ fontFamily: "var(--font-inter)" }}
+   397→                    >
+   398→                      {b.tag}
+   399→                    </span>
+   400→                  </div>
+   401→                </div>
+   402→              </StaggerItem>
+   403→            ))}
+   404→          </StaggerGroup>
+   405→        </div>
+   406→      </section>
+   407→
+   408→      {/* ===================== THE HOUSES OF AMRI'S ===================== */}
+   409→      <section className="relative py-32 lg:py-48">
+   410→        <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
+   411→          <div className="text-center mb-20">
+   412→            <Reveal>
+   413→              <div className="flex items-center justify-center gap-4 mb-6">
+   414→                <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#d4af37]" />
+   415→                <span className="eyebrow">The Houses of Amri&apos;s</span>
+   416→                <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#d4af37]" />
+   417→              </div>
+   418→            </Reveal>
+   419→            <HeadlineReveal
+   420→              as="h2"
+   421→              text="Two expressions of one vision."
+   422→              className="text-[#f5f0e6] text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.1] tracking-[-0.01em]"
+   423→            />
+   424→            <Reveal delay={0.3}>
+   425→              <p
+   426→                className="mt-8 mx-auto max-w-xl text-[#c9bfa8] leading-relaxed"
+   427→                style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "1rem" }}
+   428→              >
+   429→                Amri&apos;s is the parent identity — the artistic vision of
+   430→                Amrutha. The Houses are expressions of that vision, each with
+   431→                its own craft, its own story, its own discipline.
+   432→              </p>
+   433→            </Reveal>
+   434→          </div>
+   435→
+   436→          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+   437→            {/* Drupathi Vastra */}
+   438→            <Reveal y={40}>
+   439→              <button
+   440→                onClick={() => setView("drupathi-vastra")}
+   441→                data-cursor="button"
+   442→                className="luxe-card group block w-full text-left p-1 border border-[rgba(212,175,55,0.22)] bg-[rgba(20,57,43,0.3)]"
+   443→              >
+   444→                <div className="relative overflow-hidden">
+   445→                  <LuxuryImage
+   446→                    src="/images/dv-hero.jpg"
+   447→                    alt="Handwoven silk with antique gold zari — House of Drupathi Vastra"
+   448→                    palette="emerald"
+   449→                    pattern="floral"
+   450→                    ratio="landscape"
+   451→                    parallax
+   452→                  />
+   453→                  {/* Overlay gradient */}
+   454→                  <div
+   455→                    className="absolute inset-0"
+   456→                    style={{
+   457→                      background:
+   458→                        "linear-gradient(180deg, transparent 30%, rgba(15,46,34,0.92) 100%)",
+   459→                    }}
+   460→                  />
+   461→                  {/* Monogram */}
+   462→                  <div className="absolute top-6 right-6 text-[#d4af37] opacity-90 group-hover:scale-110 transition-transform duration-700">
+   463→                    <DrupathiMonogram className="w-14 h-14" />
+   464→                  </div>
+   465→                  {/* Bottom content */}
+   466→                  <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
+   467→                    <div
+   468→                      className="text-[#d4af37] tracking-luxe uppercase text-[0.6rem] mb-3"
+   469→                      style={{ fontFamily: "var(--font-inter)" }}
+   470→                    >
+   471→                      House No. 01
+   472→                    </div>
+   473→                    <h3
+   474→                      className="text-[#f5f0e6] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.05]"
+   475→                      style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
+   476→                    >
+   477→                      Drupathi Vastra
+   478→                    </h3>
+   479→                    <p
+   480→                      className="mt-3 text-[#e8dcc4] leading-relaxed max-w-md"
+   481→                      style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "0.95rem" }}
+   482→                    >
+   483→                      One-of-a-kind handcrafted customized sarees — each a
+   484→                      singular heirloom, woven for one owner alone.
+   485→                    </p>
+   486→                    <div className="mt-6 inline-flex items-center gap-3 text-[#f0e68c]">
+   487→                      <span
+   488→                        className="tracking-luxe-sm uppercase text-[0.7rem]"
+   489→                        style={{ fontFamily: "var(--font-inter)" }}
+   490→                      >
+   491→                        Explore
+   492→                      </span>
+   493→                      <span className="h-px w-10 bg-[#d4af37] group-hover:w-16 transition-all duration-500" />
+   494→                    </div>
+   495→                  </div>
+   496→                </div>
+   497→              </button>
+   498→            </Reveal>
+   499→
+   500→            {/* House of Crochet */}
+   501→            <Reveal y={40} delay={0.15}>
+   502→              <button
+   503→                onClick={() => setView("crochet")}
+   504→                data-cursor="button"
+   505→                className="luxe-card group block w-full text-left p-1 border border-[rgba(212,175,55,0.22)] bg-[rgba(20,57,43,0.3)]"
+   506→              >
+   507→                <div className="relative overflow-hidden">
+   508→                  <LuxuryImage
+   509→                    src="/images/crochet-hero.jpg"
+   510→                    alt="Handmade crochet textile — House of Crochet"
+   511→                    palette="ivory"
+   512→                    pattern="weave"
+   513→                    ratio="landscape"
+   514→                    parallax
+   515→                  />
+   516→                  <div
+   517→                    className="absolute inset-0"
+   518→                    style={{
+   519→                      background:
+   520→                        "linear-gradient(180deg, transparent 30%, rgba(15,46,34,0.92) 100%)",
+   521→                    }}
+   522→                  />
+   523→                  {/* Coming soon ribbon */}
+   524→                  <div className="absolute top-6 right-6 px-4 py-1.5 border border-[#d4af37] bg-[rgba(15,46,34,0.7)] backdrop-blur-sm">
+   525→                    <span
+   526→                      className="text-[#f0e68c] tracking-luxe-sm uppercase text-[0.55rem]"
+   527→                      style={{ fontFamily: "var(--font-inter)" }}
+   528→                    >
+   529→                      Coming Soon
+   530→                    </span>
+   531→                  </div>
+   532→                  <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
+   533→                    <div
+   534→                      className="text-[#d4af37] tracking-luxe uppercase text-[0.6rem] mb-3"
+   535→                      style={{ fontFamily: "var(--font-inter)" }}
+   536→                    >
+   537→                      House No. 02
+   538→                    </div>
+   539→                    <h3
+   540→                      className="text-[#f5f0e6] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.05]"
+   541→                      style={{ fontFamily: "var(--font-cormorant)", fontWeight: 500 }}
+   542→                    >
+   543→                      House of Crochet
+   544→                    </h3>
+   545→                    <p
+   546→                      className="mt-3 text-[#e8dcc4] leading-relaxed max-w-md"
+   547→                      style={{ fontFamily: "var(--font-inter)", fontWeight: 300, fontSize: "0.95rem" }}
+   548→                    >
+   549→                      Contemporary handcrafted crochet wear — a quieter,
+   550→                      lighter language of the hand, soon to be woven into
+   551→                      reality.
+   552→                    </p>
+   553→                    <div className="mt-6 inline-flex items-center gap-3 text-[#c9bfa8]">
+   554→                      <span
+   555→                        className="tracking-luxe-sm uppercase text-[0.7rem]"
+   556→                        style={{ fontFamily: "var(--font-inter)" }}
+   557→                      >
+   558→                        In Atelier
+   559→                      </span>
+   560→                      <span className="h-px w-10 bg-[#b8860b]" />
+   561→                    </div>
+   562→                  </div>
+   563→                </div>
+   564→              </button>
+   565→            </Reveal>
+   566→          </div>
+   567→
+   568→          {/* Closing line */}
+   569→          <Reveal delay={0.2}>
+   570→            <div className="mt-20 text-center">
+   571→              <AmriMonogram className="w-12 h-12 text-[#d4af37] mx-auto opacity-80" />
+   572→              <p
+   573→                className="mt-6 mx-auto max-w-2xl text-[#c9bfa8] italic leading-relaxed"
+   574→                style={{
+   575→                  fontFamily: "var(--font-cormorant)",
+   576→                  fontSize: "1.4rem",
+   577→                  fontWeight: 400,
+   578→                }}
+   579→              >
+   580→                &ldquo;Every piece begins with a journey, is shaped by hand,
+   581→                and exists only once.&rdquo;
+   582→              </p>
+   583→            </div>
+   584→          </Reveal>
+   585→        </div>
+   586→      </section>
+   587→    </div>
+   588→  );
+   589→}
+   590→
+   591→const BELIEFS = [
+   592→  {
+   593→    title: "Curated by Hand",
+   594→    body: "Every textile is personally selected by Amrutha from the looms of master artisans across India. No agent, no catalogue, no shortcut — only the slow, deliberate act of choosing one piece from a thousand, because that one spoke.",
+   595→    tag: "Selected, not sourced",
+   596→  },
+   597→  {
+   598→    title: "Crafted for You",
+   599→    body: "Every detail of the final creation reflects your story — your colours, your rituals, your occasions. Hand embroidery, painting, crochet, tassels, borders, blouses; every technique is a chapter written for one reader alone.",
+   600→    tag: "Personal, never templated",
+   601→  },
+   602→  {
+   603→    title: "Made Once",
+   604→    body: "Never repeated. Never mass produced. One creation. One owner. The day a piece leaves the atelier, its design is retired forever — a single, unrepeatable weave between maker, wearer, and time.",
+   605→    tag: "One of one, always",
+   606→  },
+   607→];
+   608→

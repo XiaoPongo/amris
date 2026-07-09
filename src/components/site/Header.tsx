@@ -3,11 +3,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigation, type ViewKey } from "@/store/navigation";
+import { BRAND } from "@/lib/brand";
 import { AmriMonogram } from "@/components/luxury/Ornaments";
 
 const NAV_ITEMS: { key: ViewKey; label: string }[] = [
   { key: "home", label: "Amri's" },
-  { key: "drupathi-vastra", label: "Drupathi Vastra" },
+  { key: "drupati-vasthra", label: "Drupati Vasthra" },
   { key: "crochet", label: "House of Crochet" },
 ];
 
@@ -41,26 +42,20 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16 flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo — official Amri's wordmark */}
           <button
             onClick={() => handleNav("home")}
             className="flex items-center gap-3 group"
             data-cursor="link"
             aria-label="Amri's — home"
           >
-            <AmriMonogram className="w-9 h-9 text-[#d4af37] transition-transform duration-700 group-hover:rotate-[8deg]" />
-            <span
-              className="text-gold-gradient hidden sm:block"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontSize: "1.5rem",
-                fontWeight: 500,
-                letterSpacing: "0.16em",
-                lineHeight: 1,
-              }}
-            >
-              Amri&apos;s
-            </span>
+            {/* Use the official wordmark logo on transparent background */}
+            <img
+              src={BRAND.logoWordmark}
+              alt="Amri's"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-700 group-hover:scale-[1.04]"
+              style={{ filter: "drop-shadow(0 1px 6px rgba(212,175,55,0.25))" }}
+            />
           </button>
 
           {/* Desktop nav */}

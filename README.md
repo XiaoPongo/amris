@@ -1,6 +1,6 @@
 # Amri's — Luxury Fashion House Website
 
-A personal luxury brand experience for **Amri's** — the creative identity of Amrutha — celebrating handpicked heirloom textiles transformed into one-of-a-kind creations.
+A personal luxury brand experience for **Amri's** — the creative identity of Amritha — celebrating handpicked heirloom textiles transformed into one-of-a-kind creations.
 
 Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**.
 
@@ -9,20 +9,36 @@ Built with **Next.js 16**, **TypeScript**, **Tailwind CSS 4**, and **Framer Moti
 ```
 Amri's
 │
-├── House of Drupathi Vastra   — Luxury handcrafted customized sarees
+├── House of Drupati Vasthra    — Luxury handcrafted customized sarees
 │
 └── House of Crochet            — Contemporary handcrafted crochet wear (Coming Soon)
 ```
 
+## Contact
+
+- **Email**: amris.by.amritha@gmail.com
+- **Phone / WhatsApp**: +91 70283 33525
+- **Instagram**: [@drupati_vasthra](https://www.instagram.com/drupati_vasthra?igsh=MWw1czlxbjMwNnRsYg==)
+
+## Saree Types (House of Drupati Vasthra)
+
+1. **Kanchipuram Silk** — Tamil Nadu
+2. **Banarasi** — Varanasi
+3. **Pochampally** — Telangana
+4. **Kasavu** — Kerala
+5. **Pure Cotton** — Handloom
+6. **Chikankari** — Lucknow
+
 ## Design Language
 
-Extracted directly from the official Amri's and Drupathi Vastra logos:
+Extracted directly from the official Amri's and Drupati Vasthra logos:
 
 - **Background**: Deep emerald green (`#0F2E22`) with a subtle woven silk texture
 - **Gold**: Antique gold accents (`#B8860B` → `#D4AF37` → `#F0E68C` gradient)
 - **Text**: Warm ivory (`#F5F0E6`)
 - **Typography**: Cormorant Garamond (serif headings) + Inter (sans body)
 - **Decorative motifs**: Cotton blooms, paisley, lotus ornaments, woven borders, tassels, mandala rings
+- **Official logos**: Used verbatim — `/public/logo-amris.svg` (wordmark) and `/public/logo-amri-monogram.svg` (ornate "A" monogram)
 
 ## Features
 

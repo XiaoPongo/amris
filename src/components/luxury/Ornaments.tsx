@@ -4,7 +4,7 @@ import * as React from "react";
 
 /**
  * Decorative SVG library for Amri's luxury brand.
- * Motifs extracted from the official Amri's & Drupathi Vastra logos:
+ * Motifs extracted from the official Amri's & Drupati Vasthra logos:
  * - Cotton flower blooms (signature brand element)
  * - Paisley / mango motifs
  * - Woven border strips with diamond weave
@@ -354,8 +354,8 @@ export function AmriMonogram({ className = "", ...props }: SvgProps) {
   );
 }
 
-export function DrupathiMonogram({ className = "", ...props }: SvgProps) {
-  // Stylized "DV" monogram with draped fabric motif, echoing Drupathi Vastra logo.
+export function DrupatiMonogram({ className = "", ...props }: SvgProps) {
+  // Stylized "DV" monogram with draped fabric motif, echoing Drupati Vasthra logo.
   return (
     <svg
       viewBox="0 0 120 120"

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type ViewKey = "home" | "drupathi-vastra" | "crochet";
+export type ViewKey = "home" | "drupati-vasthra" | "crochet";
 
 interface NavigationState {
   view: ViewKey;
