@@ -1,0 +1,158 @@
+"use client";
+
+import { useNavigation, type ViewKey } from "@/store/navigation";
+import {
+  WovenBorderStrip,
+  GoldFloralDivider,
+  CottonBloom,
+  PaisleyMotif,
+} from "@/components/luxury/Ornaments";
+
+export default function Footer() {
+  const { setView } = useNavigation();
+
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative mt-32 silk-texture-soft border-t border-[rgba(212,175,55,0.18)]">
+      {/* Woven saree border strip — heritage textile detail */}
+      <div className="text-[#d4af37] overflow-hidden">
+        <WovenBorderStrip className="w-full h-[22px] block" />
+      </div>
+
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16 py-16">
+        {/* Top section */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+          {/* Brand */}
+          <div className="md:col-span-5">
+            <div
+              className="text-gold-gradient"
+              style={{
+                fontFamily: "var(--font-cormorant)",
+                fontSize: "2.4rem",
+                fontWeight: 500,
+                letterSpacing: "0.14em",
+                lineHeight: 1,
+              }}
+            >
+              Amri&apos;s
+            </div>
+            <p
+              className="mt-5 text-[#c9bfa8] max-w-sm leading-relaxed"
+              style={{ fontFamily: "var(--font-inter)", fontSize: "0.9rem" }}
+            >
+              The creative identity of Amrutha. A personal luxury house
+              celebrating handpicked heirloom textiles, transformed into
+              one-of-a-kind creations — never repeated, never mass produced.
+            </p>
+            <div className="mt-6 flex items-center gap-3 text-[#d4af37]">
+              <CottonBloom className="w-5 h-5" />
+              <span
+                className="tracking-luxe-sm uppercase text-[0.62rem] text-[#c9bfa8]"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                Handpicked · Handmade · Timeless
+              </span>
+            </div>
+          </div>
+
+          {/* Houses */}
+          <div className="md:col-span-3">
+            <h4
+              className="text-[0.65rem] tracking-luxe-sm uppercase text-[#d4af37] mb-5"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              The Houses
+            </h4>
+            <ul className="space-y-3">
+              <li>
+                <button
+                  onClick={() => setView("drupathi-vastra")}
+                  data-cursor="link"
+                  className="link-luxe text-[#c9bfa8] text-sm"
+                  style={{ fontFamily: "var(--font-inter)" }}
+                >
+                  Drupathi Vastra
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setView("crochet")}
+                  data-cursor="link"
+                  className="link-luxe text-[#c9bfa8] text-sm"
+                  style={{ fontFamily: "var(--font-inter)" }}
+                >
+                  House of Crochet
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setView("home")}
+                  data-cursor="link"
+                  className="link-luxe text-[#c9bfa8] text-sm"
+                  style={{ fontFamily: "var(--font-inter)" }}
+                >
+                  Our Philosophy
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Atelier */}
+          <div className="md:col-span-4">
+            <h4
+              className="text-[0.65rem] tracking-luxe-sm uppercase text-[#d4af37] mb-5"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              The Atelier
+            </h4>
+            <p
+              className="text-[#c9bfa8] text-sm leading-relaxed mb-4"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              By appointment. Each creation begins with a conversation —
+              share your story, and we will shape textiles around it.
+            </p>
+            <a
+              href="mailto:atelier@amris.in"
+              data-cursor="link"
+              className="link-luxe text-[#f0e68c] text-sm"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              atelier@amris.in
+            </a>
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div className="my-12 flex items-center justify-center text-[#d4af37]">
+          <GoldFloralDivider className="w-[320px] max-w-full h-[30px]" />
+        </div>
+
+        {/* Bottom row */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-3 text-[#8c8472]">
+            <PaisleyMotif className="w-4 h-6 text-[#b8860b]" />
+            <span
+              className="text-[0.7rem] tracking-luxe-sm uppercase"
+              style={{ fontFamily: "var(--font-inter)" }}
+            >
+              © {year} Amri&apos;s · House of Amrutha
+            </span>
+          </div>
+          <div
+            className="text-[0.65rem] tracking-luxe-sm uppercase text-[#6f6856]"
+            style={{ fontFamily: "var(--font-inter)" }}
+          >
+            One of One · Woven Stories
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom woven border */}
+      <div className="text-[#b8860b] opacity-60 overflow-hidden">
+        <WovenBorderStrip className="w-full h-[14px] block" />
+      </div>
+    </footer>
+  );
+}

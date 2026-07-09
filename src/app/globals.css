@@ -1,0 +1,416 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Amri's luxury brand tokens */
+  --color-emerald-deep: #0f2e22;
+  --color-emerald-rich: #14392b;
+  --color-emerald-soft: #1c4a37;
+  --color-gold-antique: #b8860b;
+  --color-gold-primary: #d4af37;
+  --color-gold-light: #e6c288;
+  --color-gold-pale: #f0e68c;
+  --color-ivory: #f5f0e6;
+  --color-ivory-soft: #e8dcc4;
+  --color-ivory-muted: #c9bfa8;
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Amri's brand palette — deep emerald silk, antique gold, warm ivory */
+  --background: #0f2e22;
+  --foreground: #f5f0e6;
+  --card: #14392b;
+  --card-foreground: #f5f0e6;
+  --popover: #14392b;
+  --popover-foreground: #f5f0e6;
+  --primary: #d4af37;
+  --primary-foreground: #0f2e22;
+  --secondary: #1c4a37;
+  --secondary-foreground: #f5f0e6;
+  --muted: #1c4a37;
+  --muted-foreground: #c9bfa8;
+  --accent: #b8860b;
+  --accent-foreground: #f5f0e6;
+  --destructive: #8b3a2e;
+  --border: rgba(212, 175, 55, 0.22);
+  --input: rgba(212, 175, 55, 0.18);
+  --ring: #d4af37;
+  --chart-1: #d4af37;
+  --chart-2: #b8860b;
+  --chart-3: #e6c288;
+  --chart-4: #1c4a37;
+  --chart-5: #f0e68c;
+  --sidebar: #14392b;
+  --sidebar-foreground: #f5f0e6;
+  --sidebar-primary: #d4af37;
+  --sidebar-primary-foreground: #0f2e22;
+  --sidebar-accent: #1c4a37;
+  --sidebar-accent-foreground: #f5f0e6;
+  --sidebar-border: rgba(212, 175, 55, 0.22);
+  --sidebar-ring: #d4af37;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: #0f2e22;
+    color: #f5f0e6;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: #f5f0e6;
+  }
+}
+
+/* ============ WOVEN SILK TEXTURE BACKGROUND ============ */
+.silk-texture {
+  background-color: #0f2e22;
+  background-image:
+    /* Fine vertical threads */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(28, 74, 55, 0.18) 2px,
+      rgba(28, 74, 55, 0.18) 3px
+    ),
+    /* Fine horizontal threads */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(28, 74, 55, 0.14) 2px,
+      rgba(28, 74, 55, 0.14) 3px
+    ),
+    /* Subtle large-scale sheen */
+    radial-gradient(
+      ellipse at 20% 0%,
+      rgba(212, 175, 55, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 100%,
+      rgba(212, 175, 55, 0.04) 0%,
+      transparent 55%
+    ),
+    /* Base deep emerald */
+    linear-gradient(180deg, #0f2e22 0%, #0c261c 100%);
+}
+
+.silk-texture-soft {
+  background-color: #14392b;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(212, 175, 55, 0.025) 3px,
+      rgba(212, 175, 55, 0.025) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(28, 74, 55, 0.4) 3px,
+      rgba(28, 74, 55, 0.4) 4px
+    );
+}
+
+/* ============ GOLD TEXT EFFECTS ============ */
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #b8860b 0%,
+    #d4af37 25%,
+    #f0e68c 50%,
+    #d4af37 75%,
+    #b8860b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b8860b 0%,
+    #d4af37 30%,
+    #f0e68c 50%,
+    #d4af37 70%,
+    #b8860b 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% center;
+  }
+}
+
+/* ============ CUSTOM CURSOR ============ */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [data-cursor] {
+    cursor: none;
+  }
+}
+
+.cursor-hidden-mobile {
+  cursor: auto;
+}
+
+/* ============ UTILITY ANIMATIONS ============ */
+@keyframes float-silk {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes weave-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes thread-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-silk {
+  animation: float-silk 8s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 4s ease-in-out infinite;
+}
+
+/* ============ WOVEN BORDER PATTERNS ============ */
+.woven-border-horizontal {
+  height: 14px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='14' viewBox='0 0 48 14'><g fill='none' stroke='%23d4af37' stroke-width='0.8' opacity='0.85'><path d='M0 7 L6 3 L12 7 L18 3 L24 7 L30 3 L36 7 L42 3 L48 7'/><path d='M0 7 L6 11 L12 7 L18 11 L24 7 L30 11 L36 7 L42 11 L48 7'/><circle cx='6' cy='3' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='18' cy='3' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='30' cy='3' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='42' cy='3' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='12' cy='11' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='24' cy='11' r='0.6' fill='%23f0e68c' stroke='none'/><circle cx='36' cy='11' r='0.6' fill='%23f0e68c' stroke='none'/></g></svg>");
+  background-repeat: repeat-x;
+  background-size: 48px 14px;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0c261c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b8860b, #d4af37);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d4af37, #f0e68c);
+}
+
+/* ============ TYPOGRAPHY HELPERS ============ */
+.tracking-luxe {
+  letter-spacing: 0.32em;
+}
+.tracking-luxe-sm {
+  letter-spacing: 0.22em;
+}
+.tracking-wide-luxe {
+  letter-spacing: 0.14em;
+}
+
+.eyebrow {
+  font-family: var(--font-inter), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #d4af37;
+}
+
+/* ============ CARD LUXURY HOVER ============ */
+.luxe-card {
+  position: relative;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.7s ease;
+  will-change: transform;
+}
+.luxe-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(212, 175, 55, 0.18),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+}
+
+/* ============ GOLD BUTTON ============ */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.1rem 2.6rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #0f2e22;
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #f0e68c 100%);
+  border: 1px solid #d4af37;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-gold:hover::before {
+  left: 100%;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -10px rgba(212, 175, 55, 0.5);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.1rem 2.6rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #f0e68c;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-outline-gold:hover {
+  color: #0f2e22;
+  background: linear-gradient(135deg, #d4af37 0%, #f0e68c 100%);
+  border-color: #d4af37;
+  transform: translateY(-2px);
+}
+
+/* ============ LINK UNDERLINE ANIMATION ============ */
+.link-luxe {
+  position: relative;
+  display: inline-block;
+  color: #f5f0e6;
+  transition: color 0.4s ease;
+}
+.link-luxe::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #b8860b, #f0e68c, #b8860b);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-luxe:hover {
+  color: #f0e68c;
+}
+.link-luxe:hover::after {
+  width: 100%;
+}
+
+/* ============ NOISE / FILM GRAIN OVERLAY ============ */
+.film-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.5'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ============ GLow halo for images ============ */
+.image-glow:hover {
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.35));
+}
