@@ -1,0 +1,2 @@
+# This file tells GitHub Pages NOT to process the site with Jekyll.
+# Without it, files/folders starting with underscores (like _next/) are ignored.
