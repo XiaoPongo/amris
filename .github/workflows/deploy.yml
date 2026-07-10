@@ -2,7 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -11,48 +13,35 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Determine basePath
-        id: basepath
-        run: |
-          # If the repo is named "username.github.io", basePath is empty (root hosting)
-          # Otherwise, basePath is "/reponame" (project page hosting)
-          REPO="${GITHUB_REPOSITORY#*/}"
-          if [[ "$REPO" == *.github.io ]]; then
-            echo "base=" >> $GITHUB_OUTPUT
-            echo "Base path: (empty — root hosting)"
-          else
-            echo "base=/$REPO" >> $GITHUB_OUTPUT
-            echo "Base path: /$REPO"
-          fi
-
       - name: Build static site
         run: npm run build
         env:
-          BASE_PATH: ${{ steps.basepath.outputs.base }}
+          BASE_PATH: ""
 
       - name: Add .nojekyll
         run: touch out/.nojekyll
 
-      - name: Setup Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
@@ -63,9 +52,11 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
