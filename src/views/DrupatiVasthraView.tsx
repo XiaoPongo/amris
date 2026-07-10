@@ -459,7 +459,7 @@ export default function DrupatiVasthraView() {
                         )}
                         {i === 2 && (
                           <LuxuryImage
-                            src="/images/atelier-portrait.jpg"
+                            src="/images/heehee.jpg"
                             alt="Amritha handpicking a textile from the loom"
                             palette="emerald"
                             pattern="dots"
