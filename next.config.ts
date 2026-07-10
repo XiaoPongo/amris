@@ -14,8 +14,7 @@ import type { NextConfig } from "next";
  *   BASE_PATH=/amris bun run build:static && npx serve out
  */
 
-basePath: "",
-assetPrefix: "",
+const basePath = "";
 
 const nextConfig: NextConfig = {
   // Static HTML export — generates `out/` folder ready for GitHub Pages
